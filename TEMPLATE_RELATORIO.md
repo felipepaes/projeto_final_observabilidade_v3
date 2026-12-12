@@ -42,10 +42,10 @@
 ## 3. Rodada 3 — O Artefato Sem Etiqueta de Origem (Supply Chain & SBOM)
 
 1. **Qual alteração foi aplicada em `politicas/sbom_policy.rego` e qual mensagem apareceu ao repetir o Ataque 3?**
-   <<PREENCHA_AQUI>>
+   Alteramos a constante `require_sbom` para `true`, enforçando a aplicação da política. Podemos verificar os spans de sbom_check com ausência do arquivo sbom com a seguinte consulta `{span:name="supplychain.sbom_check" && span.sbom.present=false}`.
 
 2. **Por que exigir um SBOM ("tabela nutricional" do software) antes do deploy reduz riscos na cadeia de suprimentos?**
-   <<PREENCHA_AQUI>>
+   Mantemos o registro da composição do artefato produzido, o que possibilita consultar e agir rapidamente em caso de algum comprometimento de segurança em alguma dependência de nosso projeto. Permitir o deploy sem SBOM seria como permitir um produto sem rótulo.
 
 ---
 
