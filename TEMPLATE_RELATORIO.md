@@ -28,14 +28,14 @@
 
 1. **Consulta TraceQL com prova negativa usada no Tempo para isolar o deploy sem SAST:**
    ```traceql
-   <<PREENCHA_AQUI>>
+   { name = "security.sast_scan" } !~ { resource.service.name = "esteira-cicd" && name = "deploy.production" }
    ```
 
 2. **`trace_id` infrator localizado na execução do Ataque 2:**
-   <<PREENCHA_AQUI>>
+   f69a3b8ae0c38ebb85bb5ac9127fbd1e
 
 3. **Quais valores foram corrigidos em `observability/alert-rules.yml` e por que alertas de compliance usam `for: 0m`?**
-   <<PREENCHA_AQUI>>
+   Corrigimos expr de `> 50` para `> 0`. Alertas de compliance usam `for: 0m` pois o evento não precisa de determinada durabilidade ou constância, a mera ocorrência de um descumprimento de complicance deve gerar o alerta.
 
 ---
 
