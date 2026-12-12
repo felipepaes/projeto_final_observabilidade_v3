@@ -53,17 +53,17 @@
 
 | Controle Técnico Implementado | Norma / Regulação Associada | Evidência Gerada na Sua Entrega |
 | :--- | :--- | :--- |
-| Mascaramento de CPF e chave de API no Collector | LGPD e PCI-DSS Req. 10 | <<PREENCHA_AQUI>> |
-| Detecção de pulo de etapa (`!~`) e alerta imediato (`for: 0m`) | Resolução CMN 4.893 e ISO/IEC 27001 | <<PREENCHA_AQUI>> |
-| Bloqueio automático de artefato sem SBOM em Rego v1 | Supply Chain / CMN 4.893 / ISO/IEC 27001 | <<PREENCHA_AQUI>> |
-| Consolidação em `dist/dossie_compliance.json` + `dist/MANIFEST.sha256` | Cadeia de Custódia e Auditoria Contínua | <<PREENCHA_AQUI>> |
+| Mascaramento de CPF e chave de API no Collector | LGPD e PCI-DSS Req. 10 | No Loki, CPF e `api_token` aparecem como `***` nos logs do canal `app`, enquanto o `trace_id` e o canal `audit` continuam preservados. |
+| Detecção de pulo de etapa (`!~`) e alerta imediato (`for: 0m`) | Resolução CMN 4.893 e ISO/IEC 27001 | O dossiê registra esse controle como ativo. A consulta TraceQL ajuda a encontrar o deploy que pulou o SAST, e o alerta foi configurado para disparar sem espera (`for: 0m`). |
+| Bloqueio automático de artefato sem SBOM em Rego v1 | Supply Chain / CMN 4.893 / ISO/IEC 27001 | Ao tentar publicar sem SBOM, a política bloqueou o deploy e mostrou a mensagem de rejeição. O dossiê registra o controle como ativo. |
+| Consolidação em `dist/dossie_compliance.json` + `dist/MANIFEST.sha256` | Cadeia de Custódia e Auditoria Contínua | O dossiê mostra os três controles como conformes, e o manifesto registra os hashes SHA-256 dos arquivos para ajudar a verificar se foram alterados. |
 
 ---
 
 ## 5. Checklist Final Antes de Enviar o `.zip`
 
-- `[ ]` `observability/otel-collector-config.yaml` corrigido
-- `[ ]` `observability/alert-rules.yml` corrigido
-- `[ ]` `politicas/sbom_policy.rego` corrigido
-- `[ ]` `dist/dossie_compliance.json` e `dist/MANIFEST.sha256` gerados por `python politicas/gerar_dossie.py`
+- `[x]` `observability/otel-collector-config.yaml` corrigido
+- `[x]` `observability/alert-rules.yml` corrigido
+- `[x]` `politicas/sbom_policy.rego` corrigido
+- `[x]` `dist/dossie_compliance.json` e `dist/MANIFEST.sha256` gerados por `python politicas/gerar_dossie.py`
 - `[ ]` `python selfcheck.py --trilha <1|2|3>` executado com sucesso e `resumo_entrega.txt` incluído
